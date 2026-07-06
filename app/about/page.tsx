@@ -88,7 +88,7 @@ export default function About() {
                 We don&apos;t build prototypes. We build production-ready systems that integrate with your existing tools and deliver measurable hours back to your team.
               </p>
               <p>
-                Our founder, Luis, has spent years shipping AI products at scale — most notably Zalio, an AI-first platform used by thousands. We bring that same level of engineering rigor to every business we work with.
+                Every build runs on our AI Contextualized Infrastructure — systems that understand your business.
               </p>
             </div>
           </div>
