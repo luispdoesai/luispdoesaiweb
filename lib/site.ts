@@ -15,7 +15,7 @@ export const ME = {
   short:
     "I build AI agents and the systems around them. Some of my work is a live product, some is open source, and some is private tools I made for myself. I care about two things: that a person approves anything that matters, and that somebody ends up using what I build.",
   hello:
-    "If you have something to build, or a process you want off your plate, pick a time and we'll go through it. If I'm not the right person, I'll tell you.",
+    "If you want to work with me on AI systems for your business, book a time. These calls are for business inquiries only.",
 };
 
 export const SOCIAL = [

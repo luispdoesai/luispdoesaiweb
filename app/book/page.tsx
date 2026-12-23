@@ -6,7 +6,7 @@ import { BOOKING_URL, ME, SOCIAL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Book a time",
-  description: "Pick a time to go through something you want to build with Luis Padilla.",
+  description: "Book a call with Luis Padilla about building AI systems for your business. Business inquiries only.",
   alternates: { canonical: "/book" },
 };
 
@@ -18,15 +18,15 @@ export default function Book() {
           <Ink as="h1">Book a time</Ink>
           <p className="big">{ME.hello}</p>
           <p className="story">
-            It helps if you tell me what you keep doing by hand, or what you&apos;re trying to build. You don&apos;t need to prepare
-            anything else.
+            On the call, tell me what your business does and what you need the system to do. If it&apos;s a fit, we&apos;ll agree on
+            the next step.
           </p>
           <p className="acts">
             <a className="btn" href={BOOKING_URL} target="_blank" rel="noopener">
               Open the calendar in a new tab
             </a>
           </p>
-          <p className="ways-line">You can also find me here:</p>
+          <p className="ways-line">For anything else, my guides and posts are here:</p>
           <ul className="ways">
             {SOCIAL.map((s) => (
               <li key={s.href}>
