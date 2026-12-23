@@ -1,196 +1,104 @@
-'use client';
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { colours } from "@/components/colours";
+import { Ink } from "@/components/Ink";
+import { Mini } from "@/components/Mini";
+import { Slot } from "@/components/Slot";
+import { Stage } from "@/components/Stage";
+import { ME } from "@/lib/site";
 
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Link from 'next/link';
+export const metadata: Metadata = {
+  title: "About",
+  description: "Luis Padilla builds AI agents, and the systems around them. This is how he works and what he cares about.",
+  alternates: { canonical: "/about" },
+};
 
-gsap.registerPlugin(ScrollTrigger);
+const HOW = [
+  {
+    pic: "workflows",
+    name: "I start with the work",
+    text: "I look at what you keep repeating before I pick a tool. Sometimes the answer is a simple workflow, and you don't need an agent at all.",
+  },
+  {
+    pic: "agent",
+    name: "Each agent gets one job",
+    text: "It has written rules, and something else checks its work. That makes it easier to see what went wrong when something does.",
+  },
+  {
+    pic: "salescoach",
+    name: "The code does the counting",
+    text: "Plain code handles the numbers and the steps that never change. The AI does the parts that need judgment.",
+  },
+  {
+    pic: "magnet",
+    name: "Somebody has to want it",
+    text: "Over 800 people have asked for the guides I share on social media. I think about who something is for before I build it.",
+  },
+];
 
 export default function About() {
-  const heroRef = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => {
-    if (heroRef.current) {
-      const words = heroRef.current.innerText.split(' ');
-      heroRef.current.innerHTML = '';
-      
-      words.forEach((word) => {
-        const span = document.createElement('span');
-        span.innerHTML = word + '&nbsp;';
-        span.style.display = 'inline-block';
-        span.style.opacity = '0';
-        span.style.transform = 'translateY(20px)';
-        heroRef.current?.appendChild(span);
-      });
-
-      gsap.to(heroRef.current.children, {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        stagger: 0.08,
-        ease: 'power3.out',
-        delay: 0.2
-      });
-    }
-
-    gsap.utils.toArray('.reveal').forEach((element: any) => {
-      gsap.fromTo(element, 
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: element,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse'
-          }
-        }
-      );
-    });
-
-    return () => {
-      ScrollTrigger.getAll().forEach(t => t.kill());
-    };
-  }, []);
-
   return (
-    <main className="relative w-full overflow-x-hidden">
-      {/* PAGE HERO */}
-      <section className="min-h-[60vh] flex flex-col justify-center px-5 md:px-[5%] pt-24 bg-transparent relative z-10">
-        <div className="text-xs uppercase tracking-[0.2em] flex items-center gap-4 mb-8 text-brand-muted-gray after:content-[''] after:block after:w-10 after:h-px after:bg-brand-muted-gray">
-          ABOUT
-        </div>
-        <h1 ref={heroRef} className="text-[clamp(4rem,8vw,7rem)] tracking-tighter leading-[0.9] mb-8">
-          We Build AI That Works in the Real World.
-        </h1>
-      </section>
+    <>
+      <main id="main" tabIndex={-1}>
+        <section className="end first">
+          <Slot pic="face">
+            <Image src="/luis-blocks.png" width={600} height={600} alt="A portrait of Luis Padilla, built from gray blocks" />
+          </Slot>
+          <div className="words">
+            <Ink as="h1">I&apos;m Luis.</Ink>
+            <p className="big">I build AI agents, and the systems around them that make them useful.</p>
+            <p className="story">
+              I&apos;ve spent the last two years learning how these tools really work by building things with them. Some of it is a live
+              product, some of it is open source, and some of it is private tools I made for myself.
+            </p>
+            <p className="story">
+              I care about two things. A person should approve anything that matters, and somebody should end up using what I build.
+            </p>
+            <p className="acts">
+              <Link className="btn" href="/book">
+                Book a time
+              </Link>
+              <Link className="quiet" href="/work">
+                See what I&apos;ve built
+              </Link>
+            </p>
+          </div>
+        </section>
 
-      {/* ABOUT MAIN */}
-      <section className="py-[120px] px-5 md:px-[5%] bg-brand-white text-brand-black relative z-10">
-        <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-          <div className="lg:col-span-5 reveal">
-            <h2 className="text-[clamp(2.5rem,4vw,4rem)] font-playfair leading-tight mb-8">
-              AI That Runs. Not AI That Impresses.
-            </h2>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7 reveal">
-            <div className="text-xl leading-relaxed text-brand-muted-gray flex flex-col gap-8">
-              <p>
-                Most AI agencies are focused on what is possible. We are focused on what is reliable.
-              </p>
-              <p>
-                LuisPDoesAI was founded on a simple observation: businesses don&apos;t need more chatbots. They need systems that solve specific, expensive problems without needing constant supervision.
-              </p>
-              <p>
-                We don&apos;t build prototypes. We build production-ready systems that integrate with your existing tools and deliver measurable hours back to your team.
-              </p>
-              <p>
-                Every build runs on our AI Contextualized Infrastructure — systems that understand your business.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* WHY US */}
-      <section className="py-[120px] px-5 md:px-[5%] bg-brand-near-black relative z-10">
-        <div className="max-w-[1400px] mx-auto">
-          <div className="reveal text-xs uppercase tracking-[0.2em] flex items-center gap-4 mb-16 text-brand-muted-gray after:content-[''] after:block after:w-10 after:h-px after:bg-brand-muted-gray">
-            WHY IT WORKS THIS TIME
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {[
-              {
-                num: '01',
-                title: 'Proven Systems',
-                desc: 'We don\'t start from scratch. We use a library of proven architectures for lead response, knowledge retrieval, and workflow automation. We spend our time configuring them for your business, not reinventing the wheel.'
-              },
-              {
-                num: '02',
-                title: 'Built for Speed',
-                desc: 'Our builds take 10 to 14 days, not months. We focus on the 20% of AI that delivers 80% of the results, getting you to ROI as fast as possible.'
-              },
-              {
-                num: '03',
-                title: 'Managed Systems',
-                desc: 'We deploy systems built on our proven architecture. We handle the infrastructure, updates, and maintenance, staying by your side to tweak and optimize as your business scales.'
-              },
-              {
-                num: '04',
-                title: 'Measurable Results',
-                desc: 'Every system we deploy comes with a reporting layer. You see exactly how many leads were engaged, how many questions were answered, and how many hours were saved.'
-              },
-              {
-                num: '05',
-                title: 'Product Rigor',
-                desc: 'We come from a background of shipping products to thousands of users. We bring that same focus on reliability, security, and user experience to your internal tools.'
-              }
-            ].map((item, i) => (
-              <div key={i} className="reveal p-10 border border-brand-white/10 flex flex-col gap-5 bg-transparent">
-                <span className="text-sm text-brand-muted-gray font-dm">{item.num}</span>
-                <h3 className="text-2xl font-playfair">{item.title}</h3>
-                <p className="text-[0.95rem] text-brand-muted-gray">{item.desc}</p>
-              </div>
+        <section className="what" aria-labelledby="how-title">
+          <Ink as="h2" id="how-title">
+            How I work
+          </Ink>
+          <ul>
+            {HOW.map((h, i) => (
+              <li key={h.name}>
+                <div className="tile" style={colours(h.pic)}>
+                  <Mini id={h.pic} size={150} wait={i * 160} />
+                  <h3>{h.name}</h3>
+                  <p>{h.text}</p>
+                </div>
+              </li>
             ))}
+          </ul>
+        </section>
+
+        <section className="next" aria-labelledby="start-title">
+          <Slot pic="hero" />
+          <div className="words">
+            <Ink as="h2" id="start-title">
+              What do you want built?
+            </Ink>
+            <p className="big">{ME.hello}</p>
+            <p className="acts">
+              <Link className="btn" href="/book">
+                Book a time
+              </Link>
+            </p>
           </div>
-        </div>
-      </section>
-
-      {/* SKILLS & STACK */}
-      <section className="py-[120px] px-5 md:px-[5%] bg-brand-white text-brand-black relative z-10">
-        <div className="max-w-[1400px] mx-auto">
-          <div className="reveal text-xs uppercase tracking-[0.2em] flex items-center gap-4 mb-16 text-brand-muted-gray after:content-[''] after:block after:w-10 after:h-px after:bg-brand-muted-gray">
-            OUR INFRASTRUCTURE
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-            <div className="reveal">
-              <h3 className="text-2xl font-playfair mb-8 border-b border-brand-black/10 pb-4">Agents & Automation</h3>
-              <ul className="flex flex-col gap-4 text-lg text-brand-mid-gray">
-                <li>Workflow Orchestration</li>
-                <li>Multi-Agent Systems</li>
-                <li>Large Language Models</li>
-                <li>Custom AI Agents</li>
-                <li>Process Automation</li>
-                <li>Intelligent Routing</li>
-                <li>Real-Time Triggers</li>
-                <li>Autonomous Task Execution</li>
-              </ul>
-            </div>
-
-            <div className="reveal">
-              <h3 className="text-2xl font-playfair mb-8 border-b border-brand-black/10 pb-4">Integrations & Data</h3>
-              <ul className="flex flex-col gap-4 text-lg text-brand-mid-gray">
-                <li>CRM & Sales Platforms</li>
-                <li>Communication Tools</li>
-                <li>Knowledge Bases & Memory</li>
-                <li>Cloud Infrastructure</li>
-                <li>Vector Search & Retrieval</li>
-                <li>Productivity Suites</li>
-                <li>Webhooks & APIs</li>
-                <li>Custom Data Pipelines</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="min-h-[60vh] flex items-center justify-center text-center py-[120px] px-5 md:px-[5%] bg-brand-dark-gray relative z-10">
-        <div className="max-w-[1400px] mx-auto reveal">
-          <h2 className="text-[clamp(3rem,6vw,6rem)] mb-10 font-playfair">Work With Us</h2>
-          <Link 
-            href="/contact" 
-            className="inline-block bg-brand-white text-brand-black px-8 py-4 text-sm uppercase tracking-wider font-medium border border-brand-white transition-colors hover:bg-transparent hover:text-brand-white"
-          >
-            Work With Us →
-          </Link>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+      <Stage />
+    </>
   );
 }

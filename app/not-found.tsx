@@ -1,16 +1,32 @@
-import Link from 'next/link';
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Ink } from "@/components/Ink";
+import { Slot } from "@/components/Slot";
+import { Stage } from "@/components/Stage";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center text-center px-5 relative z-10 bg-brand-black text-brand-white">
-      <h1 className="text-[clamp(4rem,8vw,7rem)] font-playfair mb-4">404</h1>
-      <p className="text-xl text-brand-muted-gray mb-8 uppercase tracking-widest">Page Not Found</p>
-      <Link 
-        href="/" 
-        className="inline-block border-b border-brand-white pb-1 transition-opacity hover:opacity-60 uppercase tracking-wider text-sm"
-      >
-        Return Home
-      </Link>
-    </main>
+    <>
+      <main id="main" tabIndex={-1}>
+        <section className="hero">
+          <Ink as="h1">This page never got built.</Ink>
+          <Slot pic="hero" build="never" />
+          <div className="intro">
+            <p className="big">The address might be wrong, or it was part of my old site.</p>
+            <p className="acts">
+              <Link className="btn" href="/">
+                Go to the home page
+              </Link>
+              <Link className="quiet" href="/work">
+                See what I&apos;ve built
+              </Link>
+            </p>
+          </div>
+        </section>
+      </main>
+      <Stage />
+    </>
   );
 }
