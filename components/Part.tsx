@@ -301,7 +301,7 @@ function OpenFunnel() {
           </>
         ) : (
           <>
-            <p className="question">If you want one of these for your business, book a time.</p>
+            <p className="question">If you want one of these for your business, let&apos;s work together.</p>
             <div className="row">
               <Link className="btn" href="/book">
                 Book a time

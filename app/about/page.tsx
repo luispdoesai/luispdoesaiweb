@@ -87,7 +87,7 @@ export default function About() {
           <Slot pic="hero" />
           <div className="words">
             <Ink as="h2" id="start-title">
-              Do you want to work with me?
+              Work with me
             </Ink>
             <p className="big">{ME.hello}</p>
             <p className="acts">

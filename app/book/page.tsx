@@ -5,8 +5,8 @@ import { Stage } from "@/components/Stage";
 import { BOOKING_URL, ME, SOCIAL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Book a time",
-  description: "Book a call with Luis Padilla about building AI systems for your business. Business inquiries only.",
+  title: "Work with me",
+  description: "Book a time with Luis Padilla to get AI systems built for your business.",
   alternates: { canonical: "/book" },
 };
 
@@ -15,7 +15,7 @@ export default function Book() {
     <>
       <main id="main" className="book" tabIndex={-1}>
         <div className="words">
-          <Ink as="h1">Book a time</Ink>
+          <Ink as="h1">Work with me</Ink>
           <p className="big">{ME.hello}</p>
           <p className="story">
             On the call, tell me what your business does and what you need the system to do. If it&apos;s a fit, we&apos;ll agree on
